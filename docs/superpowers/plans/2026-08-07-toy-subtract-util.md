@@ -102,7 +102,9 @@ Do not add validation, coercion, or any second function. The object-literal expo
 
 Run: `npm test`
 
-Expected: PASS. Five tests total — the four `subtract` tests plus `placeholder` — with `# pass 5` and `# fail 0` in the TAP summary, exit code 0.
+Expected: PASS. The pass criterion is the **exit code**: `npm test` must exit `0` (check with `npm test; echo "exit=$?"`). That is what the conductor gate and CI evaluate — do not gate on reporter text.
+
+Informationally, the summary should count five tests — the four `subtract` tests plus `placeholder` — reading `tests 5` / `pass 5` / `fail 0`. The prefix on those count lines depends on the default reporter for the Node in use: newer Node prints the spec reporter (`ℹ pass 5`), Node 20 prints TAP (`# pass 5`). Both are correct; neither is a pass condition.
 
 - [ ] **Step 5: Commit**
 
@@ -140,7 +142,9 @@ A green run showing only `✔ placeholder` and `ℹ tests 1` is a **failure** �
 
 Run: `npm test`
 
-Expected: exit code 0, `# pass 5`, `# fail 0`. This is the exact command the conductor gate and the GitHub Actions `test` job run.
+Expected: exit code 0 (check with `npm test; echo "exit=$?"`). This is the exact command the conductor gate and the GitHub Actions `test` job run, and exit status is the only thing either one evaluates — so the exit code, not the reporter text, is the pass criterion here.
+
+Informationally, the counts summary should read `tests 5` / `pass 5` / `fail 0`. Do not assert a specific line prefix: the default reporter differs by Node version, so those lines appear as `ℹ pass 5` on newer Node and as `# pass 5` (TAP) under the Node 20 pin in `.github/workflows/test.yml`.
 
 - [ ] **Step 3: Confirm the branch diff is additive only**
 
