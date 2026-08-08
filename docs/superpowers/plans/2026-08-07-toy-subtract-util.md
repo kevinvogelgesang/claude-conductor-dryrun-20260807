@@ -126,11 +126,15 @@ No code is written in this task. It exists because two of the spec's success cri
 - Consumes: `src/math.js` and `test/math.test.js` from Task 1, committed.
 - Produces: nothing consumed by later tasks. This is the final task.
 
-- [ ] **Step 1: Confirm both test files are discovered by name**
+- [ ] **Step 1: Confirm all five tests are discovered, by test name**
 
 Run: `node --test --test-reporter=spec` from the repo root.
 
-Expected: the spec reporter names both source files. `test/math.test.js` shows its four test names (`subtract returns a positive difference`, `subtract returns a negative difference`, `subtract returns zero for equal operands`, `subtract handles negative operands`) and `test/placeholder.test.js` shows `placeholder`. A green run that lists only `placeholder` is a **failure** — it means the new file was never discovered.
+The spec reporter prints one `✔ <test name>` line per passing test — it names *tests*, not source files — so discovery is confirmed by the set of test names, not by seeing file paths.
+
+Expected: five `✔` lines, one per test — the four from `test/math.test.js` (`subtract returns a positive difference`, `subtract returns a negative difference`, `subtract returns zero for equal operands`, `subtract handles negative operands`) plus `placeholder` from the existing `test/placeholder.test.js` — followed by a summary reading `ℹ tests 5`, `ℹ pass 5`, `ℹ fail 0`.
+
+A green run showing only `✔ placeholder` and `ℹ tests 1` is a **failure** — it means the new file was never discovered. (That single-test output is exactly what the command emits on this branch before Task 1 lands.)
 
 - [ ] **Step 2: Confirm the gate command passes**
 
@@ -142,7 +146,7 @@ Expected: exit code 0, `# pass 5`, `# fail 0`. This is the exact command the con
 
 Run: `git diff main...HEAD --stat`
 
-Expected: added files only, zero modified files. The spec's success criterion 4 named three added files (the spec doc plus the two code files); this plan document is a fourth, since it is committed to the same branch and rides into the PR alongside the spec. So the expected list is exactly four added files —
+Expected: added files only, zero modified files. Per the spec's success criterion 4, exactly four added files —
 
 ```
 docs/superpowers/plans/2026-08-07-toy-subtract-util.md
@@ -167,7 +171,7 @@ Verification only. If Steps 1–4 all met expectations, the branch is ready for 
 
 ## Self-Review
 
-**Spec coverage.** Every spec requirement maps to a step: `subtract(a, b)` returning `a - b` and its purity → Task 1 Step 3; `module.exports = { subtract }` object literal → Task 1 Step 3; doc comment naming params and return → Task 1 Step 3; `src/math.js` path → Task 1 Step 3; `test/math.test.js` with the four integer cases via `assert.strictEqual` and the plain (non-strict) `node:assert` import style → Task 1 Step 1; no validation → Global Constraints and Task 1 Step 3; no decimal cases → Global Constraints; `npm test` green on the Node 20 floor → Task 1 Step 4 and Task 2 Step 2; both test files discovered (success criterion 2) → Task 2 Step 1; three added files, no modifications (success criterion 4) → Task 2 Step 3; zero new dependencies → Task 2 Step 4; `placeholder.test.js` and `package.json` and the workflow untouched → Global Constraints, enforced at Task 2 Step 3. Item-2 forward compatibility (success criterion 5) is structural: the object-literal export plus one shared test file means `divide` needs only these two files. Success criterion 6 (open PR, green gates) is conductor authority, deliberately outside this plan.
+**Spec coverage.** Every spec requirement maps to a step: `subtract(a, b)` returning `a - b` and its purity → Task 1 Step 3; `module.exports = { subtract }` object literal → Task 1 Step 3; doc comment naming params and return → Task 1 Step 3; `src/math.js` path → Task 1 Step 3; `test/math.test.js` with the four integer cases via `assert.strictEqual` and the plain (non-strict) `node:assert` import style → Task 1 Step 1; no validation → Global Constraints and Task 1 Step 3; no decimal cases → Global Constraints; `npm test` green on the Node 20 floor → Task 1 Step 4 and Task 2 Step 2; both test files discovered (success criterion 2) → Task 2 Step 1; four added files, no modifications (success criterion 4) → Task 2 Step 3; zero new dependencies → Task 2 Step 4; `placeholder.test.js` and `package.json` and the workflow untouched → Global Constraints, enforced at Task 2 Step 3. Item-2 forward compatibility (success criterion 5) is structural: the object-literal export plus one shared test file means `divide` needs only these two files. Success criterion 6 (open PR, green gates) is conductor authority, deliberately outside this plan.
 
 **Placeholder scan.** No TBD/TODO, no "add appropriate error handling", no "similar to Task N". Both file bodies appear in full as code blocks; every run command is literal with a stated expected result.
 
