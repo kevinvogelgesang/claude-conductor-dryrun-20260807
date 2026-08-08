@@ -167,6 +167,8 @@ so none blocks the item.
 - `src/math.js` — new; `subtract` and its export.
 - `test/math.test.js` — new; the cases above.
 - This spec document.
+- The implementation plan document written against this spec, which lands on the same
+  branch.
 
 **Out of scope**
 
@@ -183,8 +185,10 @@ so none blocks the item.
 2. Both `test/math.test.js` and `test/placeholder.test.js` are discovered and reported
    by the runner — a passing run that silently skipped the new file is a failure.
 3. `subtract(5, 3) === 2`, and the sign, zero, and negative-operand cases hold.
-4. `git diff main...feat/toy-subtract-util --stat` shows exactly three added files, no
-   modifications, and no new dependencies.
+4. `git diff main...feat/toy-subtract-util --stat` shows exactly four added files — this
+   spec, the implementation plan, `src/math.js`, and `test/math.test.js` — with no
+   modifications and no new dependencies. The plan document counts because it is
+   committed to the same branch and rides into the PR alongside the spec.
 5. Item 2 can add `divide` by editing only `src/math.js` and `test/math.test.js`.
 6. The branch reaches an open PR against protected `main` with green gates — the actual
    objective of the exercise.
