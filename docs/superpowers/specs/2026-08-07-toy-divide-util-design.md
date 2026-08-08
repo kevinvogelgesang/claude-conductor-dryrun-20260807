@@ -83,7 +83,13 @@ The observed behaviour, verified on this lane with Node 25.9.0:
 | ---------- | ----------- |
 | `1 / 0`    | `Infinity`  |
 | `-1 / 0`   | `-Infinity` |
+| `1 / -0`   | `-Infinity` |
+| `-1 / -0`  | `Infinity`  |
 | `0 / 0`    | `NaN`       |
+
+So the sign of an infinite quotient depends on the signs of *both* operands, and only a
+zero numerator over a zero divisor yields `NaN`. The doc comment must say it that way
+(see *Module — `src/math.js`*).
 
 ### Options
 
@@ -145,8 +151,13 @@ Additive edit only:
 - Extend the export to `module.exports = { subtract, divide };` — one identifier added to
   the existing object literal. Do not convert to `module.exports.divide = divide`.
 - Carry a doc comment in the same style as `subtract`'s (`@param` / `@returns`), which
-  additionally states the zero-divisor behaviour: `Infinity`, `-Infinity`, or `NaN` for
-  `0 / 0`, per IEEE-754. No validation, no coercion guards, no throwing.
+  additionally states the zero-divisor behaviour per IEEE-754, distinguishing the two
+  cases: a **non-zero** `a` divided by zero is `Infinity` or `-Infinity`, signed by both
+  operands — negative when exactly one of `a` and the zero divisor is negative, so
+  `1 / 0` and `-1 / -0` are `Infinity` while `-1 / 0` and `1 / -0` are `-Infinity`;
+  `0 / 0` is `NaN`. Do not write "`Infinity`, `-Infinity`, or `NaN` for `0 / 0`" — that
+  conflates the two cases, and `0 / 0` is only ever `NaN`. No validation, no coercion
+  guards, no throwing.
 - `subtract` and its doc comment are not touched.
 
 ### Test — `test/math.test.js`
